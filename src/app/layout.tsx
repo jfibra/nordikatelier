@@ -6,33 +6,25 @@ import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "Nordik Atelier — Scandinavian Furniture & Lighting",
-    template: "%s | Nordik Atelier",
+    default: "Nordik Shop — Minimalistic Furniture & Interior Lighting",
+    template: "%s | Nordik Shop",
   },
   description:
-    "Minimalist Scandinavian furniture, hand-woven oak seating, and architectural lighting.",
+    "Minimalist Danish furniture, solid white-oak seating, and sculptural opal-glass lighting.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="h-full antialiased">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="flex min-h-full flex-col bg-white text-[#191918]">
+      <body className="flex min-h-full flex-col bg-white text-[#212121]">
         <CartProvider>
           <Header />
           <main className="flex-1">{children}</main>
