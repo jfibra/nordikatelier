@@ -15,18 +15,25 @@ export default function CartPage() {
   const total = subtotal - discount + shipping;
 
   return (
-    <div className="py-16 lg:py-20">
+    <div className="bg-white py-14 lg:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h1 className="font-nordik text-5xl text-[#181817]">Shopping Bag</h1>
+        <div className="border-b border-neutral-200 pb-6">
+          <div className="text-xs text-[#757575]">
+            <Link href="/" className="hover:text-[#67AD5C]">Home</Link> / Shopping Cart
+          </div>
+          <h1 className="mt-1 text-3xl font-semibold text-[#212121] sm:text-4xl">
+            Shopping Cart
+          </h1>
+        </div>
 
         {items.length === 0 ? (
-          <div className="mt-10 rounded-3xl bg-[#F3F1ED] p-14 text-center">
-            <p className="text-base text-[#66645F]">Your bag is empty.</p>
+          <div className="mt-10 border border-neutral-200 bg-[#F5F5F5] p-14 text-center">
+            <p className="text-base text-[#757575]">Your cart is empty.</p>
             <Link
               href="/shop"
-              className="mt-5 inline-block rounded-full bg-[#1E3A2F] px-7 py-3 text-xs font-semibold uppercase tracking-widest text-white"
+              className="mt-5 inline-block rounded-xs bg-[#67AD5C] px-7 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#55964B]"
             >
-              Explore Catalog
+              Explore Catalogue
             </Link>
           </div>
         ) : (
@@ -35,26 +42,26 @@ export default function CartPage() {
               {items.map((item) => (
                 <div
                   key={item.product.id + item.finish}
-                  className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E7E4DD] p-5 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-4 border border-neutral-200 p-5 sm:flex-row sm:items-center"
                 >
                   <div className="flex items-center gap-4">
                     <img
                       src={item.product.image}
                       alt={item.product.name}
-                      className="h-22 w-22 rounded-xl object-cover"
+                      className="h-20 w-20 object-cover"
                     />
                     <div>
-                      <h2 className="font-semibold text-[#181817]">
+                      <h2 className="font-semibold text-[#212121]">
                         {item.product.name}
                       </h2>
-                      <p className="text-xs text-[#66645F]">Finish: {item.finish}</p>
-                      <p className="mt-1 text-sm font-medium">
+                      <p className="text-xs text-[#757575]">Finish: {item.finish}</p>
+                      <p className="mt-1 text-sm font-medium text-[#212121]">
                         ${item.product.price.toLocaleString()}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
-                    <div className="flex items-center rounded-full border border-[#E7E4DD]">
+                    <div className="flex items-center border border-neutral-300">
                       <button
                         type="button"
                         onClick={() => updateQty(item.product.id, item.finish, item.qty - 1)}
@@ -71,13 +78,13 @@ export default function CartPage() {
                         <Plus className="h-3.5 w-3.5" />
                       </button>
                     </div>
-                    <span className="w-24 text-right font-semibold">
+                    <span className="w-24 text-right font-semibold text-[#212121]">
                       ${(item.product.price * item.qty).toLocaleString()}
                     </span>
                     <button
                       type="button"
                       onClick={() => removeItem(item.product.id, item.finish)}
-                      className="text-[#66645F] hover:text-red-600"
+                      className="text-neutral-400 hover:text-red-600"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -86,8 +93,8 @@ export default function CartPage() {
               ))}
             </div>
 
-            <div className="rounded-3xl bg-[#F3F1ED] p-7 lg:col-span-4">
-              <h2 className="font-nordik text-3xl text-[#181817]">Summary</h2>
+            <div className="border border-neutral-200 bg-[#F5F5F5] p-7 lg:col-span-4">
+              <h2 className="text-xl font-semibold text-[#212121]">Order Summary</h2>
 
               <form
                 onSubmit={(e) => {
@@ -97,46 +104,46 @@ export default function CartPage() {
                 className="mt-5 flex gap-2"
               >
                 <div className="relative flex-1">
-                  <Tag className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#66645F]" />
+                  <Tag className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-neutral-400" />
                   <input
                     type="text"
                     value={promo}
                     onChange={(e) => setPromo(e.target.value)}
                     placeholder="Code: NORDIK15"
-                    className="h-10 w-full rounded-full border border-[#E0DDD5] bg-white pr-3 pl-9 text-xs outline-none"
+                    className="h-10 w-full rounded-xs border border-neutral-300 bg-white pr-3 pl-9 text-xs outline-none focus:border-[#67AD5C]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="rounded-full bg-[#181817] px-4 text-xs font-semibold text-white"
+                  className="rounded-xs bg-[#212121] px-4 text-xs font-semibold text-white hover:bg-[#67AD5C]"
                 >
                   Apply
                 </button>
               </form>
               {applied && (
-                <p className="mt-2 text-xs font-medium text-[#1E3A2F]">
+                <p className="mt-2 text-xs font-semibold text-[#67AD5C]">
                   NORDIK15 applied — 15% off!
                 </p>
               )}
 
-              <dl className="mt-6 space-y-3 border-t border-[#E0DDD5] pt-5 text-sm">
+              <dl className="mt-6 space-y-3 border-t border-neutral-200 pt-5 text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-[#66645F]">Subtotal</dt>
-                  <dd className="font-semibold">${subtotal.toLocaleString()}</dd>
+                  <dt className="text-[#757575]">Subtotal</dt>
+                  <dd className="font-semibold text-[#212121]">${subtotal.toLocaleString()}</dd>
                 </div>
                 {applied && (
-                  <div className="flex justify-between text-[#1E3A2F]">
+                  <div className="flex justify-between text-[#67AD5C]">
                     <dt>Discount (15%)</dt>
                     <dd>-${discount.toLocaleString()}</dd>
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <dt className="text-[#66645F]">White-Glove Delivery</dt>
-                  <dd className="font-semibold">
+                  <dt className="text-[#757575]">White-Glove Delivery</dt>
+                  <dd className="font-semibold text-[#212121]">
                     {shipping === 0 ? "Complimentary" : `$${shipping}`}
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-[#E0DDD5] pt-4 text-lg font-semibold text-[#181817]">
+                <div className="flex justify-between border-t border-neutral-200 pt-4 text-lg font-semibold text-[#212121]">
                   <dt>Total</dt>
                   <dd>${total.toLocaleString()}</dd>
                 </div>
@@ -144,7 +151,7 @@ export default function CartPage() {
 
               <Link
                 href="/checkout"
-                className="mt-7 flex h-12 w-full items-center justify-center rounded-full bg-[#1E3A2F] text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-[#C4785B]"
+                className="mt-7 flex h-11 w-full items-center justify-center rounded-xs bg-[#67AD5C] text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#55964B]"
               >
                 Proceed to Checkout
               </Link>

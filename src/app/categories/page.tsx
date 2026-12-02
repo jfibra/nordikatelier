@@ -26,15 +26,22 @@ const COLLECTIONS = [
 
 export default function CategoriesPage() {
   return (
-    <div className="py-16 lg:py-20">
+    <div className="bg-white py-14 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 className="font-nordik text-5xl text-[#181817]">Curated Collections</h1>
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
+        <div className="border-b border-neutral-200 pb-6">
+          <div className="text-xs text-[#757575]">
+            <Link href="/" className="hover:text-[#67AD5C]">Home</Link> / Categories
+          </div>
+          <h1 className="mt-1 text-3xl font-semibold text-[#212121] sm:text-4xl">
+            Curated Collections
+          </h1>
+        </div>
+        <div className="mt-10 grid gap-7 md:grid-cols-3">
           {COLLECTIONS.map((c) => (
             <Link
               key={c.name}
               href="/shop"
-              className="group overflow-hidden rounded-3xl border border-[#E7E4DD] bg-[#F3F1ED]"
+              className="group overflow-hidden border border-neutral-200 bg-[#F5F5F5] transition hover:border-[#67AD5C]"
             >
               <div className="h-72 overflow-hidden">
                 <img
@@ -43,10 +50,12 @@ export default function CategoriesPage() {
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
               </div>
-              <div className="p-6">
-                <h2 className="font-nordik text-3xl text-[#181817]">{c.name}</h2>
-                <p className="mt-2 text-sm text-[#66645F]">{c.desc}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#1E3A2F]">
+              <div className="bg-white p-6">
+                <h2 className="text-xl font-semibold text-[#212121] group-hover:text-[#67AD5C]">
+                  {c.name}
+                </h2>
+                <p className="mt-2 text-sm text-[#757575]">{c.desc}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#67AD5C]">
                   Explore Collection
                   <ArrowRight className="h-3.5 w-3.5" />
                 </span>

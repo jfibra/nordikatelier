@@ -29,56 +29,56 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   return (
-    <div className="py-16 lg:py-20">
+    <div className="bg-white py-14 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/shop"
-          className="mb-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#66645F] hover:text-[#181817]"
+          className="mb-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#757575] hover:text-[#67AD5C]"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Catalog
+          Back to Catalogue
         </Link>
 
         <div className="grid items-start gap-12 lg:grid-cols-12">
-          <div className="overflow-hidden rounded-3xl bg-[#F3F1ED] lg:col-span-7">
+          <div className="overflow-hidden border border-neutral-200 bg-[#F5F5F5] lg:col-span-7">
             <img
               src={product.image}
               alt={product.name}
-              className="h-[460px] w-full object-cover sm:h-[560px]"
+              className="h-[440px] w-full object-cover sm:h-[540px]"
             />
           </div>
 
           <div className="lg:col-span-5">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C4785B]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#67AD5C]">
               {product.category}
             </span>
-            <h1 className="mt-2 font-nordik text-4xl text-[#181817] sm:text-5xl">
+            <h1 className="mt-1.5 text-3xl font-semibold text-[#212121] sm:text-4xl">
               {product.name}
             </h1>
             <div className="mt-4 flex items-baseline gap-3">
-              <span className="text-2xl font-semibold text-[#181817]">
+              <span className="text-2xl font-semibold text-[#212121]">
                 ${product.price.toLocaleString()}
               </span>
               {product.oldPrice && (
-                <span className="text-base text-[#66645F] line-through">
+                <span className="text-base text-neutral-400 line-through">
                   ${product.oldPrice.toLocaleString()}
                 </span>
               )}
             </div>
-            <p className="mt-5 text-sm leading-relaxed text-[#66645F]">
+            <p className="mt-5 text-sm leading-relaxed text-[#757575]">
               {product.description}
             </p>
 
             <ProductVariantBuyer product={product} />
 
-            <dl className="mt-9 space-y-3 border-t border-[#E7E4DD] pt-6 text-sm">
+            <dl className="mt-9 space-y-3 border-t border-neutral-200 pt-6 text-sm">
               <div className="flex justify-between">
-                <dt className="text-[#66645F]">Dimensions</dt>
-                <dd className="font-medium text-[#181817]">{product.dimensions}</dd>
+                <dt className="text-[#757575]">Dimensions</dt>
+                <dd className="font-medium text-[#212121]">{product.dimensions}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#66645F]">Materials</dt>
-                <dd className="font-medium text-[#181817]">{product.material}</dd>
+                <dt className="text-[#757575]">Materials</dt>
+                <dd className="font-medium text-[#212121]">{product.material}</dd>
               </div>
             </dl>
           </div>
